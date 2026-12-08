@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import random
 
-from peppol_en16931_guard.engine import (
+from peppol_guard.engine import (
     check_arithmetic_totals,
     validate_iban,
     validate_invoice_xml,

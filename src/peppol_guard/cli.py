@@ -1,4 +1,4 @@
-"""CLI entrypoint for peppol-en16931-guard."""
+"""CLI entrypoint for peppol-guard."""
 
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ from .license_guard import check_license_status
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="peppol-en16931-guard",
+        prog="peppol-guard",
         description="Deterministic Peppol BIS Billing 3.0, EN 16931, and MyInvois XML guard",
     )
     sub = parser.add_subparsers(dest="command", required=True)

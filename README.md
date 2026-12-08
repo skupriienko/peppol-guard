@@ -1,40 +1,89 @@
-# peppol-en16931-guard
+# `peppol-guard`
 
-Deterministic compliance guard for **Peppol BIS Billing 3.0**, **EN 16931** (UBL 2.1 `Invoice` / `CreditNote` and UN/CEFACT CII `CrossIndustryInvoice`), and consolidated **LHDN MyInvois UBL 2.1** e-invoices.
+![Version](https://img.shields.io/badge/version-0.1.1-blue)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
+[![Rust: Safe #![forbid(unsafe_code)]](https://img.shields.io/badge/rust-forbid(unsafe__code)-orange.svg)](rust/src/lib.rs)
+[![MCP 2026-07-28](https://img.shields.io/badge/MCP-2026--07--28-purple.svg)](src/peppol_guard/mcp_server.py)
 
-Includes a zero-dependency Python 3.11+ engine, a `#![forbid(unsafe_code)]` Rust parity core, a CLI (`peppol-en16931-guard`), and an MCP 2026-07-28 stdio JSON-RPC 2.0 server (`peppol-en16931-guard-mcp`).
+**Stop failing Peppol, EN 16931, and LHDN MyInvois gateways on silent XML, VAT, and IBAN errors.** `peppol-guard` catches missing business terms, broken VAT arithmetic, invalid IBAN/BIC/EAS schemes, and XXE payloads locally in CI before an invoice ever hits an Access Point.
 
-## Features
+---
 
-- **Zero Third-Party Runtime Dependencies**: Pure Python 3.11+ standard library; pure `std` Rust parity crate.
-- **Dual XML Format Support**: UBL 2.1 (`Invoice`, `CreditNote`) and UN/CEFACT CII (`CrossIndustryInvoice`), with XXE / DOCTYPE rejection.
-- **7 Deterministic Rule Families**:
-  1. `EN16931-CARD-01`: Required BT/BG cardinality (`BT-1`, `BT-2`, `BT-3`, `BT-5`, `BT-24`, `BG-4`, `BG-7`, `BG-22`, `BG-25`).
-  2. `EN16931-VAT-02`: VAT category codes (`S`, `Z`, `E`, `AE`, `K`, `G`, `O`, `L`, `M`), zero-rate rules, line net amounts, tax subtotals, and `LegalMonetaryTotal` arithmetic.
-  3. `PEPPOL-ID-03`: ISO 13616 IBAN mod-97 checksum & country lengths, ISO 9362 BIC format, and Peppol EAS `EndpointID/@schemeID` validation.
-  4. `MYINVOIS-04`: LHDN MyInvois UBL 2.1 checks for TIN, SSM/BRN/NRIC/Passport/Army IDs, 5-digit MSIC, 3-digit commodity classification, and MyInvois invoice type codes (`01`-`04`, `11`-`14`).
-  5. `XML-SEC-05`: Safe XML parsing with DOCTYPE/ENTITY rejection.
-  6. `AUDIT-SHA-06`: Deterministic canonical SHA-256 audit receipt generation and verification.
-  7. `CURR-PREC-07`: ISO 4217 currency validation, line currency consistency, and non-negative unit price checks.
-- **MCP 2026-07-28 Stdio Server**: 4 MiB payload guard, `initialize`, `ping`, `tools/list`, and `tools/call` with 5 domain tools.
-- **Offline Commercial License Guard**: Free for organizations with `<200` employees and `<$10M` ARR; offline HMAC-SHA256 license key support for enterprise deployments.
+## Pain-First Overview
 
-## Quick Start
+E-invoicing Access Points and tax gateways (Peppol, EN 16931, LHDN MyInvois) reject malformed XML batches with terse, asynchronous errors—delaying cash collection and triggering compliance penalties. Most validators require heavy JVM/Schematron stacks or external SaaS APIs.
+
+`peppol-guard` runs **deterministically with zero third-party Python runtime dependencies**, backed by a Pure Safe Rust (`#![forbid(unsafe_code)]`) parity core, a CLI (`peppol-guard`), and an MCP `2026-07-28` stdio server (`peppol-guard-mcp`).
+
+---
+
+## Verified Examples
+
+### Quickstart Installation
 
 ```bash
-# Run CLI validation
-PYTHONPATH=src python3 -m peppol_en16931_guard.cli validate invoice.xml --profile auto
-
-# Run MCP server
-PYTHONPATH=src python3 -m peppol_en16931_guard.mcp_server
-
-# Run Rust tests
+pip install -e .
 cargo test --manifest-path rust/Cargo.toml
-
-# Run Python 5-tier test suite
-PYTHONPATH=src pytest -W error
 ```
 
-## License
+### Python API (`examples/01_quickstart.py`)
 
-Dual-licensed under Apache-2.0 (`LICENSE`) and Commercial Enterprise Terms (`LICENSE-COMMERCIAL.md`).
+```python
+from peppol_guard import ComplianceProfile, validate_invoice_xml, verify_canonical_receipt
+
+report = validate_invoice_xml(xml_text, profile=ComplianceProfile.AUTO)
+print("Valid:", report.valid, "Findings:", len(report.findings))
+print("Receipt verified:", verify_canonical_receipt(xml_text, report.receipt_sha256))
+```
+
+Run the verified quickstart script:
+
+```bash
+python examples/01_quickstart.py
+```
+
+### CLI & MCP `2026-07-28`
+
+```bash
+peppol-guard validate invoice.xml --profile auto --format json
+peppol-guard verify-receipt invoice.xml <sha256_hex>
+peppol-guard check-ids --iban DE89370400440532013000 --bic COBADEFFXXX --scheme 0088
+peppol-guard license
+peppol-guard-mcp
+```
+
+---
+
+## Technical Architecture & Specialist Reference
+
+| Component | Module | Capabilities |
+| :--- | :--- | :--- |
+| **XML & Rule Engine** | `engine.py` | UBL 2.1 (`Invoice`/`CreditNote`) & UN/CEFACT CII (`CrossIndustryInvoice`) parser with XXE/`DOCTYPE` rejection; 7 deterministic rule families (`EN16931-CARD-01`, `EN16931-VAT-02`, `PEPPOL-ID-03`, `MYINVOIS-04`, `XML-SEC-05`, `AUDIT-SHA-06`, `CURR-PREC-07`). |
+| **Rust Parity Core** | `rust/src/lib.rs` | Pure Safe Rust (`#![forbid(unsafe_code)]`, zero external crates) `peppol_guard_core` implementing IBAN mod-97, BIC, EAS, VAT/arithmetic, MyInvois, and SHA-256 parity checks. |
+| **CLI & MCP Server** | `cli.py`, `mcp_server.py` | 4-subcommand CLI (`peppol-guard`) and MCP `2026-07-28` stdio JSON-RPC 2.0 server (`peppol-guard-mcp`) with 4 MiB payload guard and 5 tools. |
+| **License Guard** | `license_guard.py` | Offline HMAC-SHA256 license evaluation (free for `<200` employees and `<$10M` ARR). |
+
+- [Specification](docs/spec.md)
+- [Quickstart Example](examples/01_quickstart.py)
+
+---
+
+## When NOT to Use
+
+Do **not** use `peppol-guard` as a standalone solution if:
+1. You require **full XSD + XSLT/Schematron execution** against country-specific Peppol CIUS extensions beyond the 7 built-in deterministic rule families.
+2. You need an **AS4 / Peppol Access Point transport client**—this package validates payloads and generates canonical audit receipts prior to transmission.
+3. You rely on **live tax-authority API lookups** (e.g., real-time LHDN MyInvois TIN API queries); `peppol-guard` performs offline structural and checksum validation only.
+
+---
+
+## Licensing
+
+Dual-licensed under Apache-2.0 ([LICENSE](LICENSE)) and Commercial Enterprise Terms ([LICENSE-COMMERCIAL.md](LICENSE-COMMERCIAL.md)).
+
+---
+
+## Maintainer
+
+Serhii Kupriienko (@skupriienko) — https://github.com/skupriienko · https://skupriienko.github.io/

@@ -7,10 +7,10 @@ import io
 import json
 from pathlib import Path
 
-from peppol_en16931_guard.cli import main as cli_main
-from peppol_en16931_guard.engine import validate_invoice_xml
-from peppol_en16931_guard.license_guard import check_license_status, create_license_key
-from peppol_en16931_guard.mcp_server import MCP_PROTOCOL_VERSION, serve_stdio
+from peppol_guard.cli import main as cli_main
+from peppol_guard.engine import validate_invoice_xml
+from peppol_guard.license_guard import check_license_status, create_license_key
+from peppol_guard.mcp_server import MCP_PROTOCOL_VERSION, serve_stdio
 from tests.unit.test_rules import VALID_PEPPOL_UBL
 
 

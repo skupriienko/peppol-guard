@@ -1,4 +1,4 @@
-"""Offline commercial/community license guard for peppol-en16931-guard."""
+"""Offline commercial/community license guard for peppol-guard."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ from typing import Any
 KEY_PREFIX = "PEPPOL-ENT-V1"
 ENV_LICENSE_KEY = "PEPPOL_EN16931_GUARD_LICENSE_KEY"
 ENV_LICENSE_SECRET = "PEPPOL_EN16931_GUARD_HMAC_SECRET"
-DEFAULT_PUBLIC_VERIFY_SECRET = "peppol-en16931-guard-offline-v1-hmac-key"
+DEFAULT_PUBLIC_VERIFY_SECRET = "peppol-guard-offline-v1-hmac-key"
 COMMUNITY_MAX_EMPLOYEES = 199
 COMMUNITY_MAX_ARR_USD = 9_999_999
 
@@ -43,7 +43,7 @@ class LicenseStatus:
 
 def default_license_path() -> Path:
     """Return the default user-level license file path."""
-    return Path.home() / ".config" / "peppol-en16931-guard" / "license.key"
+    return Path.home() / ".config" / "peppol-guard" / "license.key"
 
 
 def _b64url_encode(raw: bytes) -> str:

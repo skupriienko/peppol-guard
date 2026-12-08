@@ -1,9 +1,9 @@
 ---
-name: peppol-en16931-guard
+name: peppol-guard
 description: Deterministic Peppol BIS Billing 3.0, EN 16931 (UBL 2.1 / CII), and LHDN MyInvois UBL 2.1 XML compliance guard with MCP server and Rust core parity.
 ---
 
-# peppol-en16931-guard
+# peppol-guard
 
 Validate UBL 2.1 (`Invoice`, `CreditNote`) and UN/CEFACT CII (`CrossIndustryInvoice`) XML documents against EN 16931, Peppol BIS Billing 3.0, and LHDN MyInvois UBL 2.1 rules with zero runtime dependencies.
 
@@ -11,19 +11,19 @@ Validate UBL 2.1 (`Invoice`, `CreditNote`) and UN/CEFACT CII (`CrossIndustryInvo
 
 ```bash
 # Validate a UBL 2.1 or CII XML invoice
-peppol-en16931-guard validate invoice.xml --profile auto --format json
+peppol-guard validate invoice.xml --profile auto --format json
 
 # Validate against LHDN MyInvois UBL 2.1 profile
-peppol-en16931-guard validate myinvois.xml --profile myinvois
+peppol-guard validate myinvois.xml --profile myinvois
 
 # Verify a canonical SHA-256 audit receipt
-peppol-en16931-guard verify-receipt invoice.xml <sha256_hex>
+peppol-guard verify-receipt invoice.xml <sha256_hex>
 
 # Check IBAN, BIC, or Peppol EndpointID scheme
-peppol-en16931-guard check-ids --iban DE89370400440532013000 --bic COBADEFFXXX --scheme 0088
+peppol-guard check-ids --iban DE89370400440532013000 --bic COBADEFFXXX --scheme 0088
 
 # Start MCP stdio JSON-RPC 2.0 server (protocol 2026-07-28)
-peppol-en16931-guard-mcp
+peppol-guard-mcp
 ```
 
 ## Deterministic Rules

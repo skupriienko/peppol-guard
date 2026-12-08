@@ -1,8 +1,8 @@
-# Commercial License — peppol-en16931-guard
+# Commercial License — peppol-guard
 
 ## Dual-Licensing Summary
 
-`peppol-en16931-guard` is available under two licensing models:
+`peppol-guard` is available under two licensing models:
 
 1. **Community / Small-Organization Tier (Free)**
    - Available at no charge under the Apache License 2.0 for individuals, open-source projects,
@@ -16,7 +16,7 @@
      without any network call-home or telemetry.
    - Key format: `PEPPOL-ENT-V1.<base64url_payload>.<hmac_sha256_hex>`
    - Set via environment variable `PEPPOL_EN16931_GUARD_LICENSE_KEY` or `--license-key` CLI flag,
-     or stored at `~/.config/peppol-en16931-guard/license.key`.
+     or stored at `~/.config/peppol-guard/license.key`.
 
 ## Offline Verification Guarantees
 

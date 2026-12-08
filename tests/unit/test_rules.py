@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from peppol_en16931_guard.engine import (
+from peppol_guard.engine import (
     check_arithmetic_totals,
     validate_bic,
     validate_iban,
@@ -15,7 +15,7 @@ from peppol_en16931_guard.engine import (
     validate_vat_category_and_rate,
     verify_canonical_receipt,
 )
-from peppol_en16931_guard.models import ComplianceProfile, DocumentSyntax
+from peppol_guard.models import ComplianceProfile, DocumentSyntax
 
 VALID_PEPPOL_UBL = """<?xml version="1.0" encoding="UTF-8"?>
 <Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"

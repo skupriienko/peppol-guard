@@ -1,4 +1,4 @@
-"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for peppol-en16931-guard."""
+"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for peppol-guard."""
 
 from __future__ import annotations
 
@@ -21,8 +21,8 @@ from .license_guard import check_license_status
 from .models import ComplianceProfile
 
 MCP_PROTOCOL_VERSION = "2026-07-28"
-SERVER_NAME = "peppol-en16931-guard-mcp"
-SERVER_VERSION = "0.1.0"
+SERVER_NAME = "peppol-guard-mcp"
+SERVER_VERSION = "0.1.1"
 MAX_PAYLOAD_BYTES = 4 * 1024 * 1024  # 4 MiB payload guard
 
 TOOLS: list[dict[str, Any]] = [

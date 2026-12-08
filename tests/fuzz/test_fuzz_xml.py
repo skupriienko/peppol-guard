@@ -5,8 +5,8 @@ from __future__ import annotations
 import random
 import string
 
-from peppol_en16931_guard.engine import validate_invoice_xml
-from peppol_en16931_guard.mcp_server import MAX_PAYLOAD_BYTES, handle_raw_line
+from peppol_guard.engine import validate_invoice_xml
+from peppol_guard.mcp_server import MAX_PAYLOAD_BYTES, handle_raw_line
 
 
 def test_fuzz_xxe_and_doctype_rejected() -> None:

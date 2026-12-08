@@ -1,10 +1,10 @@
 [package]
-name = "peppol_en16931_guard_core"
-version = "0.1.0"
+name = "peppol_guard_core"
+version = "0.1.1"
 edition = "2021"
 license = "Apache-2.0"
-description = "Safe Rust parity core for peppol-en16931-guard"
+description = "Safe Rust parity core for peppol-guard"
 
 [lib]
-name = "peppol_en16931_guard_core"
+name = "peppol_guard_core"
 path = "src/lib.rs"

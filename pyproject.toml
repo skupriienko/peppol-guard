@@ -3,9 +3,9 @@ requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "peppol-en16931-guard"
-version = "0.1.0"
-description = "Deterministic Peppol BIS Billing 3.0, EN 16931 (UBL 2.1 / CII) and LHDN MyInvois UBL 2.1 XML compliance guard with MCP server and Rust parity core."
+name = "peppol-guard"
+version = "0.1.1"
+description = "Stop failing Peppol, EN 16931, and LHDN MyInvois gateways on silent XML/VAT/IBAN errors: deterministic UBL 2.1 & CII compliance guard with Safe Rust parity core and MCP server"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.11"
@@ -25,8 +25,13 @@ classifiers = [
 ]
 
 [project.scripts]
-peppol-en16931-guard = "peppol_en16931_guard.cli:main"
-peppol-en16931-guard-mcp = "peppol_en16931_guard.mcp_server:main"
+peppol-guard = "peppol_guard.cli:main"
+peppol-guard-mcp = "peppol_guard.mcp_server:main"
+
+[project.urls]
+Homepage = "https://skupriienko.github.io/"
+Repository = "https://github.com/skupriienko/peppol-guard"
+Issues = "https://github.com/skupriienko/peppol-guard/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

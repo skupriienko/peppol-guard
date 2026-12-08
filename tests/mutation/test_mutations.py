@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from peppol_en16931_guard.engine import validate_invoice_xml
-from peppol_en16931_guard.models import ComplianceProfile
+from peppol_guard.engine import validate_invoice_xml
+from peppol_guard.models import ComplianceProfile
 from tests.unit.test_rules import VALID_MYINVOIS_UBL, VALID_PEPPOL_UBL
 
 

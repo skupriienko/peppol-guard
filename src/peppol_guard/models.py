@@ -1,4 +1,4 @@
-"""Data models for peppol-en16931-guard."""
+"""Data models for peppol-guard."""
 
 from __future__ import annotations
 

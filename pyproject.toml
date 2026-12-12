@@ -1,10 +1,10 @@
 [build-system]
-requires = ["setuptools>=68.0"]
+requires = ["setuptools>=75.0.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "peppol-guard"
-version = "0.1.1"
+version = "0.1.2"
 description = "Stop failing Peppol, EN 16931, and LHDN MyInvois gateways on silent XML/VAT/IBAN errors: deterministic UBL 2.1 & CII compliance guard with Safe Rust parity core and MCP server"
 readme = "README.md"
 license = { text = "Apache-2.0" }
@@ -53,3 +53,6 @@ strict = true
 python_version = "3.11"
 warn_return_any = true
 warn_unused_configs = true
+
+[tool.setuptools.package-data]
+peppol_guard = ["py.typed"]

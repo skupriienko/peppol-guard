@@ -22,7 +22,7 @@ from .models import ComplianceProfile
 
 MCP_PROTOCOL_VERSION = "2026-07-28"
 SERVER_NAME = "peppol-guard-mcp"
-SERVER_VERSION = "0.1.1"
+SERVER_VERSION = "0.1.2"
 MAX_PAYLOAD_BYTES = 4 * 1024 * 1024  # 4 MiB payload guard
 
 TOOLS: list[dict[str, Any]] = [

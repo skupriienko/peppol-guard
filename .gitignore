@@ -12,3 +12,9 @@ rust/target/
 venv/
 *.bak
 *.tmp
+
+.mutmut-cache
+mutants/
+target/
+.coverage
+htmlcov/
